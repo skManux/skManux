@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d">
+  <title id="t">skManux</title>
+  <desc id="d">networking, cybersecurity and homelab. Ubiquiti and MikroTik enthusiast from Italy.</desc>
+  <style>
+    .mono{font-family:'JetBrains Mono','Cascadia Code','SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+    .sans{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
+    .a1{animation:a1 1s steps(1,end) infinite}
+    .a2{animation:a2 1.6s steps(1,end) infinite}
+    .pulse{animation:pulse 2.8s ease-in-out infinite}
+    @keyframes a1{0%{opacity:1}50%{opacity:.12}}
+    @keyframes a2{0%{opacity:1}12%{opacity:.12}20%{opacity:1}46%{opacity:.12}52%{opacity:1}71%{opacity:.12}78%{opacity:1}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+    @media (prefers-reduced-motion:reduce){.a1,.a2,.pulse{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1b27"/>
+      <stop offset="1" stop-color="#12131b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.88" cy="0" r="0.6">
+      <stop offset="0" stop-color="#7aa2f7" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#7aa2f7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#2f3449"/>
+    </pattern>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2d3e"/>
+      <stop offset=".5" stop-color="#1e2030"/>
+      <stop offset="1" stop-color="#181a26"/>
+    </linearGradient>
+    <!-- empty RJ45 jacks: T = latch down (top row), B = latch up (bottom row) -->
+    <g id="rjT">
+      <rect width="36" height="26" rx="3" fill="#0b0c12" stroke="#3b4261"/>
+      <rect x="5" y="7" width="26" height="12" rx="1.5" fill="#050609"/>
+      <rect x="12" y="19" width="12" height="4" fill="#050609"/>
+      <path d="M8.5 8v3M11.2 8v3M13.9 8v3M16.6 8v3M19.3 8v3M22 8v3M24.7 8v3M27.4 8v3" stroke="#a88b5a" stroke-opacity=".55"/>
+    </g>
+    <g id="rjB">
+      <rect width="36" height="26" rx="3" fill="#0b0c12" stroke="#3b4261"/>
+      <rect x="5" y="7" width="26" height="12" rx="1.5" fill="#050609"/>
+      <rect x="12" y="3" width="12" height="4" fill="#050609"/>
+      <path d="M8.5 15v3M11.2 15v3M13.9 15v3M16.6 15v3M19.3 15v3M22 15v3M24.7 15v3M27.4 15v3" stroke="#a88b5a" stroke-opacity=".55"/>
+    </g>
+    <g id="plug">
+      <rect x="6" y="8" width="24" height="10" rx="1" fill="#2b3048"/>
+      <rect x="10" y="12" width="16" height="2" rx="1" fill="#414868"/>
+    </g>
+    <g id="pT"><use xlink:href="#rjT"/><use xlink:href="#plug"/></g>
+    <g id="pB"><use xlink:href="#rjB"/><use xlink:href="#plug"/></g>
+  </defs>
+
+  <!-- panel -->
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#dots)" opacity=".55"/>
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="url(#halo)"/>
+  <rect x="1" y="1" width="1198" height="378" rx="18" fill="none" stroke="#2a2e42" stroke-width="2"/>
+
+  <!-- identity -->
+  <text x="56" y="66" class="mono" font-size="16"><tspan fill="#7aa2f7">[skManux@homelab]</tspan><tspan fill="#565f89"> &gt; </tspan><tspan fill="#9aa5ce">/system identity print</tspan></text>
+  <text x="52" y="146" class="sans" font-size="76" font-weight="800" fill="#c0caf5" letter-spacing="-1.5">skManux<tspan dx="6" fill="#7aa2f7">_<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>
+  <text x="56" y="194" class="sans" font-size="24" font-weight="600" fill="#7aa2f7">networking · cybersecurity · homelab</text>
+  <text x="56" y="228" class="sans" font-size="17" fill="#9aa5ce">Ubiquiti &amp; MikroTik enthusiast from Italy, improving my homelab one packet at a time.</text>
+
+  <!-- status box -->
+  <rect x="850" y="40" width="306" height="146" rx="12" fill="#16161e" stroke="#2a2e42" stroke-width="1.5"/>
+  <g class="mono" font-size="15">
+    <text x="874" y="76" fill="#565f89">status</text>
+    <circle cx="980" cy="71" r="4.5" fill="#9ece6a" class="pulse"/>
+    <text x="992" y="76" fill="#c0caf5">online</text>
+    <text x="874" y="104" fill="#565f89">uptime</text>
+    <text x="974" y="104" fill="#c0caf5">since 2020</text>
+    <text x="874" y="132" fill="#565f89">gear</text>
+    <text x="974" y="132" fill="#c0caf5">UniFi + RouterOS</text>
+    <text x="874" y="160" fill="#565f89">where</text>
+    <text x="974" y="160" fill="#c0caf5">Italy</text>
+  </g>
+
+  <!-- 1U switch: rack ears -->
+  <rect x="40" y="244" width="34" height="100" rx="4" fill="#20222f" stroke="#30344a"/>
+  <ellipse cx="57" cy="263" rx="7" ry="4" fill="#0d0e14" stroke="#30344a"/>
+  <ellipse cx="57" cy="325" rx="7" ry="4" fill="#0d0e14" stroke="#30344a"/>
+  <rect x="1126" y="244" width="34" height="100" rx="4" fill="#20222f" stroke="#30344a"/>
+  <ellipse cx="1143" cy="263" rx="7" ry="4" fill="#0d0e14" stroke="#30344a"/>
+  <ellipse cx="1143" cy="325" rx="7" ry="4" fill="#0d0e14" stroke="#30344a"/>
+  <!-- body -->
+  <rect x="72" y="244" width="1056" height="100" rx="6" fill="url(#metal)" stroke="#3b4261"/>
+  <line x1="80" y1="246.5" x2="1120" y2="246.5" stroke="#414868" stroke-opacity=".6"/>
+
+  <!-- left block: hostname + system LEDs -->
+  <text x="96" y="283" class="mono" font-size="17" font-weight="700" fill="#c0caf5">skManux</text>
+  <text x="96" y="301" class="mono" font-size="11" fill="#565f89">SKM-24P · core-sw01</text>
+  <g class="mono" font-size="10" fill="#565f89">
+    <circle cx="100" cy="322" r="3.5" fill="#9ece6a"/><text x="108" y="325.5">PWR</text>
+    <circle cx="150" cy="322" r="3.5" fill="#7aa2f7" class="pulse"/><text x="158" y="325.5">SYS</text>
+    <circle cx="200" cy="322" r="3.5" fill="#9ece6a"/><text x="208" y="325.5">FAN</text>
+  </g>
+
+  <!-- port numbers: odd on top, even below -->
+  <g class="mono" font-size="9" fill="#565f89" text-anchor="middle">
+    <text x="314" y="258">1</text><text x="362" y="258">3</text><text x="410" y="258">5</text><text x="458" y="258">7</text><text x="506" y="258">9</text><text x="554" y="258">11</text>
+    <text x="602" y="258">13</text><text x="650" y="258">15</text><text x="698" y="258">17</text><text x="746" y="258">19</text><text x="794" y="258">21</text><text x="842" y="258">23</text>
+    <text x="314" y="339">2</text><text x="362" y="339">4</text><text x="410" y="339">6</text><text x="458" y="339">8</text><text x="506" y="339">10</text><text x="554" y="339">12</text>
+    <text x="602" y="339">14</text><text x="650" y="339">16</text><text x="698" y="339">18</text><text x="746" y="339">20</text><text x="794" y="339">22</text><text x="842" y="339">24</text>
+  </g>
+
+  <!-- top row: ports 1..23 (7 and 17 unplugged) -->
+  <use xlink:href="#pT" x="296" y="262"/>
+  <use xlink:href="#pT" x="344" y="262"/>
+  <use xlink:href="#pT" x="392" y="262"/>
+  <use xlink:href="#rjT" x="440" y="262"/>
+  <use xlink:href="#pT" x="488" y="262"/>
+  <use xlink:href="#pT" x="536" y="262"/>
+  <use xlink:href="#pT" x="584" y="262"/>
+  <use xlink:href="#pT" x="632" y="262"/>
+  <use xlink:href="#rjT" x="680" y="262"/>
+  <use xlink:href="#pT" x="728" y="262"/>
+  <use xlink:href="#pT" x="776" y="262"/>
+  <use xlink:href="#pT" x="824" y="262"/>
+  <!-- bottom row: ports 2..24 (12, 18, 22, 24 unplugged) -->
+  <use xlink:href="#pB" x="296" y="300"/>
+  <use xlink:href="#pB" x="344" y="300"/>
+  <use xlink:href="#pB" x="392" y="300"/>
+  <use xlink:href="#pB" x="440" y="300"/>
+  <use xlink:href="#pB" x="488" y="300"/>
+  <use xlink:href="#rjB" x="536" y="300"/>
+  <use xlink:href="#pB" x="584" y="300"/>
+  <use xlink:href="#pB" x="632" y="300"/>
+  <use xlink:href="#rjB" x="680" y="300"/>
+  <use xlink:href="#pB" x="728" y="300"/>
+  <use xlink:href="#rjB" x="776" y="300"/>
+  <use xlink:href="#rjB" x="824" y="300"/>
+
+  <!-- link LEDs (green = link up, dark = no cable) -->
+  <g>
+    <rect x="299" y="264" width="7" height="3" fill="#9ece6a"/><rect x="347" y="264" width="7" height="3" fill="#9ece6a"/><rect x="395" y="264" width="7" height="3" fill="#9ece6a"/><rect x="443" y="264" width="7" height="3" fill="#2a2e42"/>
+    <rect x="491" y="264" width="7" height="3" fill="#9ece6a"/><rect x="539" y="264" width="7" height="3" fill="#9ece6a"/><rect x="587" y="264" width="7" height="3" fill="#9ece6a"/><rect x="635" y="264" width="7" height="3" fill="#9ece6a"/>
+    <rect x="683" y="264" width="7" height="3" fill="#2a2e42"/><rect x="731" y="264" width="7" height="3" fill="#9ece6a"/><rect x="779" y="264" width="7" height="3" fill="#9ece6a"/><rect x="827" y="264" width="7" height="3" fill="#9ece6a"/>
+    <rect x="299" y="321" width="7" height="3" fill="#9ece6a"/><rect x="347" y="321" width="7" height="3" fill="#9ece6a"/><rect x="395" y="321" width="7" height="3" fill="#9ece6a"/><rect x="443" y="321" width="7" height="3" fill="#9ece6a"/>
+    <rect x="491" y="321" width="7" height="3" fill="#9ece6a"/><rect x="539" y="321" width="7" height="3" fill="#2a2e42"/><rect x="587" y="321" width="7" height="3" fill="#9ece6a"/><rect x="635" y="321" width="7" height="3" fill="#9ece6a"/>
+    <rect x="683" y="321" width="7" height="3" fill="#2a2e42"/><rect x="731" y="321" width="7" height="3" fill="#9ece6a"/><rect x="779" y="321" width="7" height="3" fill="#2a2e42"/><rect x="827" y="321" width="7" height="3" fill="#2a2e42"/>
+  </g>
+  <!-- activity LEDs (amber, flickering) -->
+  <g fill="#e0af68">
+    <rect x="322" y="264" width="7" height="3" class="a2" style="animation-duration:1.3s;animation-delay:-.2s"/>
+    <rect x="370" y="264" width="7" height="3" class="a1" style="animation-duration:.42s;animation-delay:-.1s"/>
+    <rect x="418" y="264" width="7" height="3" class="a2" style="animation-duration:2.1s;animation-delay:-.9s"/>
+    <rect x="466" y="264" width="7" height="3" fill="#2a2e42"/>
+    <rect x="514" y="264" width="7" height="3" class="a1" style="animation-duration:.7s;animation-delay:-.35s"/>
+    <rect x="562" y="264" width="7" height="3" class="a2" style="animation-duration:1.1s;animation-delay:-.6s"/>
+    <rect x="610" y="264" width="7" height="3" class="a1" style="animation-duration:1.9s;animation-delay:-1.2s"/>
+    <rect x="658" y="264" width="7" height="3" class="a2" style="animation-duration:.9s;animation-delay:-.4s"/>
+    <rect x="706" y="264" width="7" height="3" fill="#2a2e42"/>
+    <rect x="754" y="264" width="7" height="3" class="a1" style="animation-duration:.55s;animation-delay:-.25s"/>
+    <rect x="802" y="264" width="7" height="3" class="a2" style="animation-duration:1.5s;animation-delay:-1s"/>
+    <rect x="850" y="264" width="7" height="3" class="a1" style="animation-duration:1.2s;animation-delay:-.8s"/>
+    <rect x="322" y="321" width="7" height="3" class="a1" style="animation-duration:.8s;animation-delay:-.5s"/>
+    <rect x="370" y="321" width="7" height="3" class="a2" style="animation-duration:1.7s;animation-delay:-.3s"/>
+    <rect x="418" y="321" width="7" height="3" class="a1" style="animation-duration:.36s;animation-delay:-.15s"/>
+    <rect x="466" y="321" width="7" height="3" class="a2" style="animation-duration:1.25s;animation-delay:-.7s"/>
+    <rect x="514" y="321" width="7" height="3" class="a1" style="animation-duration:2.3s;animation-delay:-1.4s"/>
+    <rect x="562" y="321" width="7" height="3" fill="#2a2e42"/>
+    <rect x="610" y="321" width="7" height="3" class="a2" style="animation-duration:.95s;animation-delay:-.2s"/>
+    <rect x="658" y="321" width="7" height="3" class="a1" style="animation-duration:.6s;animation-delay:-.45s"/>
+    <rect x="706" y="321" width="7" height="3" fill="#2a2e42"/>
+    <rect x="754" y="321" width="7" height="3" class="a2" style="animation-duration:1.4s;animation-delay:-.65s"/>
+    <rect x="802" y="321" width="7" height="3" fill="#2a2e42"/>
+    <rect x="850" y="321" width="7" height="3" fill="#2a2e42"/>
+  </g>
+
+  <!-- SFP+ cages -->
+  <rect x="884" y="270" width="52" height="22" rx="2" fill="#0b0c12" stroke="#3b4261"/>
+  <rect x="888" y="275" width="44" height="12" fill="#050609"/>
+  <rect x="890" y="277" width="40" height="8" rx="1" fill="#2b3048"/>
+  <rect x="948" y="270" width="52" height="22" rx="2" fill="#0b0c12" stroke="#3b4261"/>
+  <rect x="952" y="275" width="44" height="12" fill="#050609"/>
+  <rect x="954" y="277" width="40" height="8" rx="1" fill="#2b3048"/>
+  <g class="mono" font-size="10" fill="#565f89">
+    <text x="884" y="308">SFP+ 25</text>
+    <text x="948" y="308">SFP+ 26</text>
+  </g>
+  <rect x="884" y="315" width="10" height="3" fill="#7dcfff" class="a2" style="animation-duration:1.8s"/>
+  <rect x="948" y="315" width="10" height="3" fill="#7dcfff" class="pulse"/>
+
+  <!-- console + reset -->
+  <rect x="1034" y="266" width="36" height="26" rx="3" fill="#0b0c12" stroke="#7aa2f7" stroke-opacity=".8"/>
+  <rect x="1039" y="273" width="26" height="12" rx="1.5" fill="#050609"/>
+  <rect x="1046" y="285" width="12" height="4" fill="#050609"/>
+  <circle cx="1100" cy="279" r="3.2" fill="#07080c" stroke="#3b4261"/>
+  <g class="mono" font-size="9" fill="#565f89">
+    <text x="1031" y="308">CONSOLE</text>
+    <text x="1092" y="308">RST</text>
+  </g>
+
+  <text x="600" y="368" class="mono" font-size="12" fill="#565f89" text-anchor="middle">24 × GbE · 2 × SFP+ · managed by caffeine</text>
+</svg>
