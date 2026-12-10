@@ -1,15 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 990" width="1200" height="990" role="img" aria-labelledby="t d">
   <title id="t">skManux homelab topology</title>
-  <desc id="d">Simplified homelab map: internet and Cloudflare, a MikroTik RouterOS edge router with WireGuard tunnels, a UniFi core switch, and below it UniFi wireless, Proxmox compute and a lab bench.</desc>
+  <desc id="d">FTTH 1 Gbps internet into a MikroTik L009 edge router with WireGuard VPN, a UniFi USW-Pro-Max-24-PoE core switch, three UniFi U7 Lite access points (one per floor), a Synology DS223j NAS with 2x 10 TB drives, a Raspberry Pi 4 running secondary AdGuard Home, adguardhome-sync, a NUT server and PeaNUT for a Riello Sentinel Pro 2200VA UPS, three Proxmox nodes (HP Z640 with a Xeon E5-2695 v4, Fujitsu Lifebook E751, custom Ryzen 7 5800X build), a lab bench, and the VMs and LXC containers running on Proxmox.</desc>
   <style>
     .mono{font-family:'JetBrains Mono','Cascadia Code','SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
     .sans{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
     .link{fill:none;stroke:#363b54;stroke-width:3;stroke-linecap:round}
+    .virt{fill:none;stroke:#363b54;stroke-width:2.5;stroke-dasharray:1 7;stroke-linecap:round}
     .tun{fill:none;stroke:#7dcfff;stroke-width:2.5;stroke-dasharray:6 6;animation:flow 1s linear infinite}
     .card{fill:#16161e;stroke:#2a2e42;stroke-width:1.5}
+    .tile{fill:#1a1b27;stroke:#2a2e42}
     .ttl{font-size:18px;font-weight:700;fill:#c0caf5}
-    .sub{font-size:12.5px;fill:#7f88b0}
+    .sub{font-size:12px;fill:#7f88b0}
+    .tname{font-size:14px;font-weight:700;fill:#c0caf5}
+    .spec{font-size:11px;fill:#7f88b0}
+    .lbl{font-size:11px;fill:#565f89}
     .ico{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .chip text{font-size:12px;text-anchor:middle}
+    .ca rect{fill:#bb9af7;fill-opacity:.1;stroke:#bb9af7;stroke-opacity:.45}.ca text{fill:#bb9af7}
+    .cm rect{fill:#e0af68;fill-opacity:.1;stroke:#e0af68;stroke-opacity:.45}.cm text{fill:#e0af68}
+    .co rect{fill:#9ece6a;fill-opacity:.1;stroke:#9ece6a;stroke-opacity:.45}.co text{fill:#9ece6a}
+    .cn rect{fill:#7dcfff;fill-opacity:.1;stroke:#7dcfff;stroke-opacity:.45}.cn text{fill:#7dcfff}
+    .cv rect{fill:#7aa2f7;fill-opacity:.1;stroke:#7aa2f7;stroke-opacity:.45}.cv text{fill:#7aa2f7}
     @keyframes flow{to{stroke-dashoffset:-24}}
     @media (prefers-reduced-motion:reduce){.tun{animation:none}}
   </style>
@@ -25,146 +36,303 @@
       <feGaussianBlur stdDeviation="2.5" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <path id="L1" d="M430 142 H470"/>
-    <path id="L2" d="M600 180 V228"/>
-    <path id="L3" d="M730 266 H770"/>
-    <path id="L4" d="M600 304 V352"/>
-    <path id="L5" d="M600 428 V452 Q600 462 590 462 H310 Q300 462 300 472 V496"/>
-    <path id="L6" d="M600 428 V496"/>
-    <path id="L7" d="M600 428 V452 Q600 462 610 462 H890 Q900 462 900 472 V496"/>
+    <path id="L1" d="M600 176 V226"/>
+    <path id="L2" d="M390 262 H460"/>
+    <path id="L3" d="M600 298 V348"/>
+    <path id="L4" d="M600 420 V440 Q600 450 590 450 H177 Q167 450 167 460 V480"/>
+    <path id="L5" d="M600 420 V480"/>
+    <path id="L6" d="M600 420 V440 Q600 450 610 450 H1023 Q1033 450 1033 460 V480"/>
+    <path id="L7" d="M600 660 V680 Q600 690 590 690 H220 Q210 690 210 700 V720"/>
+    <path id="L8" d="M600 660 V680 Q600 690 610 690 H770 Q780 690 780 700 V720"/>
+    <path id="L9" d="M740 384 H800"/>
+    <path id="L10" d="M460 384 H390"/>
   </defs>
 
   <!-- panel -->
-  <rect x="1" y="1" width="1198" height="628" rx="18" fill="url(#bg)"/>
-  <rect x="1" y="1" width="1198" height="628" rx="18" fill="url(#dots)" opacity=".55"/>
-  <rect x="1" y="1" width="1198" height="628" rx="18" fill="none" stroke="#2a2e42" stroke-width="2"/>
+  <rect x="1" y="1" width="1198" height="988" rx="18" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1198" height="988" rx="18" fill="url(#dots)" opacity=".55"/>
+  <rect x="1" y="1" width="1198" height="988" rx="18" fill="none" stroke="#2a2e42" stroke-width="2"/>
 
-  <!-- header -->
+  <!-- header + legend -->
   <text x="40" y="52" class="mono" font-size="15"><tspan fill="#7aa2f7">[skManux@homelab]</tspan><tspan fill="#565f89"> &gt; </tspan><tspan fill="#9aa5ce">/ip neighbor print</tspan></text>
   <g class="mono" font-size="12" fill="#7f88b0">
-    <circle cx="770" cy="47" r="4" fill="#9ece6a"/><text x="780" y="51">online</text>
-    <line x1="850" y1="47" x2="878" y2="47" stroke="#363b54" stroke-width="3" stroke-linecap="round"/><text x="886" y="51">link</text>
-    <line x1="936" y1="47" x2="966" y2="47" stroke="#7dcfff" stroke-width="2.5" stroke-dasharray="6 6"/><text x="974" y="51">tunnel</text>
-    <circle cx="1058" cy="47" r="3.5" fill="#e0af68" filter="url(#glow)"/><text x="1068" y="51">traffic</text>
+    <circle cx="650" cy="47" r="4" fill="#9ece6a"/><text x="660" y="51">online</text>
+    <line x1="728" y1="47" x2="756" y2="47" stroke="#363b54" stroke-width="3" stroke-linecap="round"/><text x="764" y="51">link</text>
+    <line x1="818" y1="47" x2="848" y2="47" stroke="#7dcfff" stroke-width="2.5" stroke-dasharray="6 6"/><text x="856" y="51">tunnel</text>
+    <line x1="924" y1="47" x2="952" y2="47" stroke="#4a5072" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/><text x="960" y="51">virtual</text>
+    <circle cx="1036" cy="47" r="3.5" fill="#e0af68" filter="url(#glow)"/><text x="1046" y="51">traffic</text>
   </g>
   <line x1="40" y1="74" x2="1160" y2="74" stroke="#2a2e42"/>
 
   <!-- links -->
   <use xlink:href="#L1" class="link"/>
-  <use xlink:href="#L2" class="link"/>
+  <use xlink:href="#L3" class="link"/>
   <use xlink:href="#L4" class="link"/>
   <use xlink:href="#L5" class="link"/>
   <use xlink:href="#L6" class="link"/>
-  <use xlink:href="#L7" class="link"/>
-  <use xlink:href="#L3" class="tun"/>
-  <g class="mono" font-size="11" fill="#565f89">
-    <text x="612" y="209">wan</text>
-    <text x="612" y="333">trunk</text>
-    <text x="750" y="256" text-anchor="middle" fill="#7dcfff">wg</text>
-  </g>
+  <use xlink:href="#L9" class="link"/>
+  <use xlink:href="#L10" class="link"/>
+  <use xlink:href="#L7" class="virt"/>
+  <use xlink:href="#L8" class="virt"/>
+  <use xlink:href="#L2" class="tun"/>
 
-  <!-- packets -->
+  <!-- traffic -->
   <g filter="url(#glow)">
-    <circle r="3.5" fill="#e0af68"><animateMotion dur="1.1s" repeatCount="indefinite"><mpath xlink:href="#L1"/></animateMotion></circle>
-    <circle r="3.5" fill="#e0af68"><animateMotion dur="1.1s" begin=".55s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L1"/></animateMotion></circle>
-    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath xlink:href="#L2"/></animateMotion></circle>
-    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.2s" begin=".6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L2"/></animateMotion></circle>
-    <circle r="3.5" fill="#7dcfff"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath xlink:href="#L3"/></animateMotion></circle>
-    <circle r="3.5" fill="#7dcfff"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L3"/></animateMotion></circle>
-    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.2s" begin=".3s" repeatCount="indefinite"><mpath xlink:href="#L4"/></animateMotion></circle>
-    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.2s" begin=".9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L4"/></animateMotion></circle>
-    <circle r="3.5" fill="#bb9af7"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath xlink:href="#L5"/></animateMotion></circle>
-    <circle r="3.5" fill="#bb9af7"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L5"/></animateMotion></circle>
-    <circle r="3.5" fill="#9ece6a"><animateMotion dur="1.3s" begin=".2s" repeatCount="indefinite"><mpath xlink:href="#L6"/></animateMotion></circle>
-    <circle r="3.5" fill="#9ece6a"><animateMotion dur="1.3s" begin=".85s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L6"/></animateMotion></circle>
-    <circle r="3.5" fill="#e0af68"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite"><mpath xlink:href="#L7"/></animateMotion></circle>
+    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.1s" repeatCount="indefinite"><mpath xlink:href="#L1"/></animateMotion></circle>
+    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.1s" begin=".55s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L1"/></animateMotion></circle>
+    <circle r="3.5" fill="#7dcfff"><animateMotion dur="1.3s" repeatCount="indefinite"><mpath xlink:href="#L2"/></animateMotion></circle>
+    <circle r="3.5" fill="#7dcfff"><animateMotion dur="1.3s" begin=".65s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L2"/></animateMotion></circle>
+    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.1s" begin=".3s" repeatCount="indefinite"><mpath xlink:href="#L3"/></animateMotion></circle>
+    <circle r="3.5" fill="#7aa2f7"><animateMotion dur="1.1s" begin=".85s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L3"/></animateMotion></circle>
+    <circle r="3.5" fill="#bb9af7"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath xlink:href="#L4"/></animateMotion></circle>
+    <circle r="3.5" fill="#bb9af7"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L4"/></animateMotion></circle>
+    <circle r="3.5" fill="#9ece6a"><animateMotion dur="1.2s" begin=".2s" repeatCount="indefinite"><mpath xlink:href="#L5"/></animateMotion></circle>
+    <circle r="3.5" fill="#9ece6a"><animateMotion dur="1.2s" begin=".8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L5"/></animateMotion></circle>
+    <circle r="3.5" fill="#e0af68"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite"><mpath xlink:href="#L6"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff9e64"><animateMotion dur="1.2s" begin=".4s" repeatCount="indefinite"><mpath xlink:href="#L10"/></animateMotion></circle>
+    <circle r="3.5" fill="#ff9e64"><animateMotion dur="1.2s" begin="1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L10"/></animateMotion></circle>
+    <circle r="3.5" fill="#7dcfff"><animateMotion dur="1.2s" begin=".1s" repeatCount="indefinite"><mpath xlink:href="#L9"/></animateMotion></circle>
+    <circle r="3.5" fill="#7dcfff"><animateMotion dur="1.2s" begin=".7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath xlink:href="#L9"/></animateMotion></circle>
+    <circle r="3" fill="#7aa2f7" fill-opacity=".8"><animateMotion dur="3s" begin=".4s" repeatCount="indefinite"><mpath xlink:href="#L7"/></animateMotion></circle>
+    <circle r="3" fill="#7dcfff" fill-opacity=".8"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite"><mpath xlink:href="#L8"/></animateMotion></circle>
   </g>
 
-  <!-- A1 cloudflare -->
-  <g transform="translate(170 104)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#e0af68"/>
-    <circle cx="40" cy="38" r="21" fill="#e0af68" fill-opacity=".1" stroke="#e0af68" stroke-opacity=".45"/>
-    <path class="ico" stroke="#e0af68" d="M33 44.5H47.5A5 5 0 0 0 48 34.5A7.5 7.5 0 0 0 34 33A5.8 5.8 0 0 0 33 44.5Z"/>
-    <text x="74" y="34" class="sans ttl">cloudflare</text>
-    <text x="74" y="56" class="mono sub">proxy · WAF · DNS</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"/>
-  </g>
-  <!-- A2 internet -->
-  <g transform="translate(470 104)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#c0caf5"/>
-    <circle cx="40" cy="38" r="21" fill="#c0caf5" fill-opacity=".08" stroke="#c0caf5" stroke-opacity=".4"/>
-    <g class="ico" stroke="#c0caf5"><circle cx="40" cy="38" r="10"/><ellipse cx="40" cy="38" rx="4.5" ry="10"/><path d="M30 38H50"/></g>
-    <text x="74" y="34" class="sans ttl">internet</text>
-    <text x="74" y="56" class="mono sub">WAN uplink</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"><animate attributeName="fill-opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
-  </g>
-  <!-- B1 edge router -->
-  <g transform="translate(470 228)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#f7768e"/>
-    <circle cx="40" cy="38" r="21" fill="#f7768e" fill-opacity=".1" stroke="#f7768e" stroke-opacity=".45"/>
-    <g class="ico" stroke="#f7768e"><path d="M32 27H48M45 24.5L48 27L45 29.5M48 32H32M35 29.5L32 32L35 34.5"/><rect x="29" y="37" width="22" height="10" rx="2"/></g>
-    <circle cx="34" cy="42" r="1.3" fill="#f7768e"/><circle cx="38.5" cy="42" r="1.3" fill="#f7768e"/>
-    <text x="74" y="34" class="sans ttl">edge router</text>
-    <text x="74" y="56" class="mono sub">MikroTik · RouterOS</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"/>
-  </g>
-  <!-- B2 wireguard -->
-  <g transform="translate(770 228)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#7dcfff"/>
-    <circle cx="40" cy="38" r="21" fill="#7dcfff" fill-opacity=".1" stroke="#7dcfff" stroke-opacity=".45"/>
-    <g class="ico" stroke="#7dcfff"><path d="M34 37V33A6 6 0 0 1 46 33V37"/><rect x="31" y="37" width="18" height="13" rx="2.5"/></g>
-    <circle cx="40" cy="43.5" r="1.6" fill="#7dcfff"/>
-    <text x="74" y="34" class="sans ttl">wireguard</text>
-    <text x="74" y="56" class="mono sub">an empire of VPNs</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"/>
-  </g>
-  <!-- C core switch -->
-  <g transform="translate(470 352)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#7aa2f7"/>
-    <circle cx="40" cy="38" r="21" fill="#7aa2f7" fill-opacity=".1" stroke="#7aa2f7" stroke-opacity=".45"/>
-    <rect x="28" y="31.5" width="24" height="13" rx="2" class="ico" stroke="#7aa2f7"/>
-    <g fill="#7aa2f7"><rect x="31" y="37" width="3.5" height="4"/><rect x="36" y="37" width="3.5" height="4"/><rect x="41" y="37" width="3.5" height="4"/><rect x="46" y="37" width="3.5" height="4"/></g>
-    <text x="74" y="34" class="sans ttl">core switch</text>
-    <text x="74" y="56" class="mono sub">UniFi · VLAN trunks</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"/>
-  </g>
-  <!-- D1 wireless -->
-  <g transform="translate(170 496)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#bb9af7"/>
-    <circle cx="40" cy="38" r="21" fill="#bb9af7" fill-opacity=".1" stroke="#bb9af7" stroke-opacity=".45"/>
-    <g class="ico" stroke="#bb9af7"><path d="M35 41.5A7 7 0 0 1 45 41.5M31.5 38A12 12 0 0 1 48.5 38M28 34.5A17 17 0 0 1 52 34.5"/></g>
-    <circle cx="40" cy="46" r="1.8" fill="#bb9af7"/>
-    <text x="74" y="34" class="sans ttl">wireless</text>
-    <text x="74" y="56" class="mono sub">UniFi access points</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"/>
-  </g>
-  <!-- D2 compute -->
-  <g transform="translate(470 496)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#9ece6a"/>
-    <circle cx="40" cy="38" r="21" fill="#9ece6a" fill-opacity=".1" stroke="#9ece6a" stroke-opacity=".45"/>
-    <g class="ico" stroke="#9ece6a"><rect x="30" y="27" width="20" height="6" rx="1.5"/><rect x="30" y="35" width="20" height="6" rx="1.5"/><rect x="30" y="43" width="20" height="6" rx="1.5"/></g>
-    <g fill="#9ece6a"><circle cx="34" cy="30" r="1.2"/><circle cx="34" cy="38" r="1.2"/><circle cx="34" cy="46" r="1.2"/></g>
-    <text x="74" y="34" class="sans ttl">compute</text>
-    <text x="74" y="56" class="mono sub">Proxmox · LXC · Docker</text>
-    <circle cx="240" cy="20" r="4" fill="#9ece6a"/>
-  </g>
-  <!-- D3 lab bench -->
-  <g transform="translate(770 496)">
-    <rect width="260" height="76" rx="14" class="card"/>
-    <rect x="0" y="20" width="3" height="36" rx="1.5" fill="#e0af68"/>
-    <circle cx="40" cy="38" r="21" fill="#e0af68" fill-opacity=".1" stroke="#e0af68" stroke-opacity=".45"/>
-    <g class="ico" stroke="#e0af68"><path d="M36 27H44M37.5 27V34L30.8 45.5A2 2 0 0 0 32.5 48.5H47.5A2 2 0 0 0 49.2 45.5L42.5 34V27M33.5 42H46.5"/></g>
-    <text x="74" y="34" class="sans ttl">lab bench</text>
-    <text x="74" y="56" class="mono sub">breaking things, safely</text>
-    <circle cx="240" cy="20" r="4" fill="#e0af68"><animate attributeName="fill-opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+  <!-- internet -->
+  <g transform="translate(460 104)">
+    <rect width="280" height="72" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#c0caf5"/>
+    <circle cx="38" cy="36" r="20" fill="#c0caf5" fill-opacity=".08" stroke="#c0caf5" stroke-opacity=".4"/>
+    <g class="ico" stroke="#c0caf5"><circle cx="38" cy="36" r="10"/><ellipse cx="38" cy="36" rx="4.5" ry="10"/><path d="M28 36H48"/></g>
+    <text x="72" y="32" class="sans ttl">internet</text>
+    <text x="72" y="53" class="mono sub">FTTH · 1 Gbps</text>
+    <circle cx="260" cy="18" r="4" fill="#9ece6a"><animate attributeName="fill-opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>
   </g>
 
-  <text x="1160" y="608" class="mono" font-size="12" fill="#565f89" text-anchor="end">simplified · not to scale · changes every other weekend</text>
+  <!-- wireguard -->
+  <g transform="translate(110 226)">
+    <rect width="280" height="72" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#7dcfff"/>
+    <circle cx="38" cy="36" r="20" fill="#7dcfff" fill-opacity=".1" stroke="#7dcfff" stroke-opacity=".45"/>
+    <g transform="translate(-2 -2)">
+      <g class="ico" stroke="#7dcfff"><path d="M34 37V33A6 6 0 0 1 46 33V37"/><rect x="31" y="37" width="18" height="13" rx="2.5"/></g>
+      <circle cx="40" cy="43.5" r="1.6" fill="#7dcfff"/>
+    </g>
+    <text x="72" y="32" class="sans ttl">wireguard</text>
+    <text x="72" y="53" class="mono sub">an empire of VPNs</text>
+    <circle cx="260" cy="18" r="4" fill="#9ece6a"/>
+  </g>
+
+  <!-- edge router -->
+  <g transform="translate(460 226)">
+    <rect width="280" height="72" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#f7768e"/>
+    <circle cx="38" cy="36" r="20" fill="#f7768e" fill-opacity=".1" stroke="#f7768e" stroke-opacity=".45"/>
+    <g transform="translate(-2 -2)">
+      <g class="ico" stroke="#f7768e"><path d="M32 27H48M45 24.5L48 27L45 29.5M48 32H32M35 29.5L32 32L35 34.5"/><rect x="29" y="37" width="22" height="10" rx="2"/></g>
+      <circle cx="34" cy="42" r="1.3" fill="#f7768e"/><circle cx="38.5" cy="42" r="1.3" fill="#f7768e"/>
+    </g>
+    <text x="72" y="32" class="sans ttl">edge router</text>
+    <text x="72" y="53" class="mono sub">MikroTik L009 · RouterOS</text>
+    <circle cx="260" cy="18" r="4" fill="#9ece6a"/>
+  </g>
+
+  <!-- core switch -->
+  <g transform="translate(460 348)">
+    <rect width="280" height="72" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#7aa2f7"/>
+    <circle cx="38" cy="36" r="20" fill="#7aa2f7" fill-opacity=".1" stroke="#7aa2f7" stroke-opacity=".45"/>
+    <g transform="translate(-2 -2)">
+      <rect x="28" y="31.5" width="24" height="13" rx="2" class="ico" stroke="#7aa2f7"/>
+      <g fill="#7aa2f7"><rect x="31" y="37" width="3.5" height="4"/><rect x="36" y="37" width="3.5" height="4"/><rect x="41" y="37" width="3.5" height="4"/><rect x="46" y="37" width="3.5" height="4"/></g>
+    </g>
+    <text x="72" y="32" class="sans ttl">core switch</text>
+    <text x="72" y="53" class="mono sub">USW-Pro-Max-24-PoE</text>
+    <circle cx="260" cy="18" r="4" fill="#9ece6a"/>
+  </g>
+
+  <!-- storage -->
+  <g transform="translate(110 348)">
+    <rect width="280" height="72" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#ff9e64"/>
+    <circle cx="38" cy="36" r="20" fill="#ff9e64" fill-opacity=".1" stroke="#ff9e64" stroke-opacity=".45"/>
+    <g class="ico" stroke="#ff9e64"><ellipse cx="38" cy="28" rx="9" ry="3.5"/><path d="M29 28V44A9 3.5 0 0 0 47 44V28M29 36A9 3.5 0 0 0 47 36"/></g>
+    <text x="72" y="32" class="sans ttl">storage</text>
+    <text x="72" y="53" class="mono sub">Synology DS223j</text>
+    <g>
+      <rect x="190" y="10" width="26" height="42" rx="3" fill="#0b0c12" stroke="#3b4261"/>
+      <path d="M195 18H211M195 22H211M195 26H211" stroke="#2a2e42" stroke-width="1.5"/>
+      <circle cx="198" cy="44" r="2" fill="#9ece6a"/>
+      <circle cx="208" cy="44" r="2" fill="#ff9e64"><animate attributeName="fill-opacity" values="1;.15;1;.15;1" keyTimes="0;.2;.35;.7;1" dur="1.3s" repeatCount="indefinite"/></circle>
+      <rect x="224" y="10" width="26" height="42" rx="3" fill="#0b0c12" stroke="#3b4261"/>
+      <path d="M229 18H245M229 22H245M229 26H245" stroke="#2a2e42" stroke-width="1.5"/>
+      <circle cx="232" cy="44" r="2" fill="#9ece6a"/>
+      <circle cx="242" cy="44" r="2" fill="#ff9e64"><animate attributeName="fill-opacity" values="1;.15;1;.15;1" keyTimes="0;.3;.45;.8;1" dur="1.7s" begin=".4s" repeatCount="indefinite"/></circle>
+      <g class="mono" font-size="9" fill="#7f88b0" text-anchor="middle"><text x="203" y="64">10 TB</text><text x="237" y="64">10 TB</text></g>
+    </g>
+    <circle cx="264" cy="18" r="4" fill="#9ece6a"/>
+  </g>
+
+  <!-- raspberry pi -->
+  <g transform="translate(800 226)">
+    <rect width="360" height="194" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#7dcfff"/>
+    <circle cx="38" cy="36" r="20" fill="#7dcfff" fill-opacity=".1" stroke="#7dcfff" stroke-opacity=".45"/>
+    <g class="ico" stroke="#7dcfff"><rect x="26" y="28" width="24" height="16" rx="2"/><rect x="34" y="32" width="8" height="8" rx="1"/><path d="M29 25V28M32 25V28M35 25V28M38 25V28M41 25V28M44 25V28M47 25V28"/></g>
+    <text x="72" y="32" class="sans ttl">raspberry pi</text>
+    <text x="72" y="53" class="mono sub">Pi 4 · 4 GB</text>
+    <circle cx="340" cy="18" r="4" fill="#9ece6a"/>
+    <g class="mono chip cn">
+      <g transform="translate(20 72)"><rect width="165" height="24" rx="12"/><text x="82.5" y="16.5">adguard · secondary</text></g>
+      <g transform="translate(193 72)"><rect width="145" height="24" rx="12"/><text x="72.5" y="16.5">adguardhome-sync</text></g>
+    </g>
+    <g class="mono chip co">
+      <g transform="translate(20 104)"><rect width="98" height="24" rx="12"/><text x="49" y="16.5">NUT server</text></g>
+      <g transform="translate(126 104)"><rect width="135" height="24" rx="12"/><text x="67.5" y="16.5">PeaNUT · web UI</text></g>
+    </g>
+    <path d="M69 128V140" stroke="#9ece6a" stroke-opacity=".5" stroke-width="2" stroke-dasharray="2 3"/>
+    <g transform="translate(20 140)">
+      <rect width="320" height="42" rx="10" class="tile"/>
+      <g class="ico" stroke="#e0af68"><rect x="12" y="14" width="22" height="14" rx="2"/><path d="M34 18.5V23.5"/></g>
+      <rect x="15" y="17" width="16" height="8" rx="1" fill="#e0af68" fill-opacity=".55"/>
+      <text x="46" y="19" class="sans" font-size="13" font-weight="700" fill="#c0caf5">Riello Sentinel Pro 2200VA</text>
+      <text x="46" y="34" class="mono spec">UPS · watched by NUT</text>
+      <circle cx="282" cy="21" r="3.5" fill="#9ece6a"/>
+      <text x="292" y="25" class="mono" font-size="11" fill="#9ece6a">OL</text>
+    </g>
+  </g>
+
+  <!-- wireless -->
+  <g transform="translate(40 480)">
+    <rect width="254" height="180" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#bb9af7"/>
+    <circle cx="38" cy="36" r="20" fill="#bb9af7" fill-opacity=".1" stroke="#bb9af7" stroke-opacity=".45"/>
+    <g transform="translate(-2 -2)">
+      <g class="ico" stroke="#bb9af7"><path d="M35 41.5A7 7 0 0 1 45 41.5M31.5 38A12 12 0 0 1 48.5 38M28 34.5A17 17 0 0 1 52 34.5"/></g>
+      <circle cx="40" cy="46" r="1.8" fill="#bb9af7"/>
+    </g>
+    <text x="72" y="32" class="sans ttl">wireless</text>
+    <text x="72" y="53" class="mono sub">3× UniFi U7 Lite</text>
+    <circle cx="234" cy="18" r="4" fill="#9ece6a"/>
+    <g>
+      <circle cx="62" cy="114" r="21" fill="#1a1b27" stroke="#2a2e42"/>
+      <circle cx="62" cy="114" r="11" fill="none" stroke="#7aa2f7" stroke-width="2.5"><animate attributeName="stroke-opacity" values="1;.3;1" dur="3s" repeatCount="indefinite"/></circle>
+      <circle cx="127" cy="114" r="21" fill="#1a1b27" stroke="#2a2e42"/>
+      <circle cx="127" cy="114" r="11" fill="none" stroke="#7aa2f7" stroke-width="2.5"><animate attributeName="stroke-opacity" values="1;.3;1" dur="3s" begin="1s" repeatCount="indefinite"/></circle>
+      <circle cx="192" cy="114" r="21" fill="#1a1b27" stroke="#2a2e42"/>
+      <circle cx="192" cy="114" r="11" fill="none" stroke="#7aa2f7" stroke-width="2.5"><animate attributeName="stroke-opacity" values="1;.3;1" dur="3s" begin="2s" repeatCount="indefinite"/></circle>
+    </g>
+    <text x="127" y="160" class="mono spec" text-anchor="middle">one per floor</text>
+  </g>
+
+  <!-- compute -->
+  <g transform="translate(324 480)">
+    <rect width="552" height="180" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#9ece6a"/>
+    <circle cx="38" cy="36" r="20" fill="#9ece6a" fill-opacity=".1" stroke="#9ece6a" stroke-opacity=".45"/>
+    <g transform="translate(-2 -2)">
+      <g class="ico" stroke="#9ece6a"><rect x="30" y="27" width="20" height="6" rx="1.5"/><rect x="30" y="35" width="20" height="6" rx="1.5"/><rect x="30" y="43" width="20" height="6" rx="1.5"/></g>
+      <g fill="#9ece6a"><circle cx="34" cy="30" r="1.2"/><circle cx="34" cy="38" r="1.2"/><circle cx="34" cy="46" r="1.2"/></g>
+    </g>
+    <text x="72" y="32" class="sans ttl">compute</text>
+    <text x="72" y="53" class="mono sub">Proxmox VE · 3 nodes</text>
+    <circle cx="532" cy="18" r="4" fill="#9ece6a"/>
+    <g transform="translate(12 72)">
+      <rect width="168" height="96" rx="10" class="tile"/>
+      <text x="14" y="22" class="sans tname">HP Z640</text>
+      <circle cx="152" cy="17" r="3.5" fill="#9ece6a"/>
+      <g class="mono spec"><text x="14" y="42">E5-2695 v4 · 18c/36t</text><text x="14" y="57">64 GB DDR4 ECC · 2400</text><text x="14" y="72">NVMe 1T · HDD 1T</text><text x="14" y="87">SSD 512G</text></g>
+    </g>
+    <g transform="translate(192 72)">
+      <rect width="168" height="96" rx="10" class="tile"/>
+      <text x="14" y="22" class="sans tname">Lifebook E751</text>
+      <circle cx="152" cy="17" r="3.5" fill="#9ece6a"/>
+      <g class="mono spec"><text x="14" y="42">i5-2520M · 2c/4t</text><text x="14" y="57">8 GB DDR3</text><text x="14" y="72">SSD 250G</text></g>
+    </g>
+    <g transform="translate(372 72)">
+      <rect width="168" height="96" rx="10" class="tile"/>
+      <text x="14" y="22" class="sans tname">custom build</text>
+      <circle cx="152" cy="17" r="3.5" fill="#9ece6a"/>
+      <g class="mono spec"><text x="14" y="42">R7 5800X · 8c/16t</text><text x="14" y="57">32 GB DDR4 · 3200</text><text x="14" y="72">NVMe 256G · HDD 1T</text><text x="14" y="87">SSD 512G</text></g>
+    </g>
+  </g>
+
+  <!-- the lab -->
+  <g transform="translate(906 480)">
+    <rect width="254" height="180" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#e0af68"/>
+    <circle cx="38" cy="36" r="20" fill="#e0af68" fill-opacity=".1" stroke="#e0af68" stroke-opacity=".45"/>
+    <g transform="translate(-2 -2)">
+      <g class="ico" stroke="#e0af68"><path d="M36 27H44M37.5 27V34L30.8 45.5A2 2 0 0 0 32.5 48.5H47.5A2 2 0 0 0 49.2 45.5L42.5 34V27M33.5 42H46.5"/></g>
+    </g>
+    <text x="72" y="32" class="sans ttl">the lab</text>
+    <text x="72" y="53" class="mono sub">ONTs · SBCs · routers</text>
+    <circle cx="234" cy="18" r="4" fill="#e0af68"><animate attributeName="fill-opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+    <rect x="14" y="80" width="226" height="84" rx="8" fill="#0b0c12" stroke="#2a2e42"/>
+    <text x="28" y="110" class="mono" font-size="12"><tspan fill="#565f89">$ </tspan><tspan fill="#c0caf5">bricking devices, safely</tspan></text>
+    <text x="28" y="136" class="mono" font-size="12"><tspan fill="#565f89">$ </tspan><tspan fill="#e0af68">_<animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1.1s" repeatCount="indefinite"/></tspan></text>
+  </g>
+
+  <!-- VMs -->
+  <g transform="translate(40 720)">
+    <rect width="340" height="210" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#7aa2f7"/>
+    <circle cx="38" cy="36" r="20" fill="#7aa2f7" fill-opacity=".1" stroke="#7aa2f7" stroke-opacity=".45"/>
+    <g class="ico" stroke="#7aa2f7"><rect x="27" y="27" width="22" height="15" rx="2"/><path d="M34 46H42M38 42V46"/></g>
+    <text x="72" y="32" class="sans ttl">virtual machines</text>
+    <text x="72" y="53" class="mono sub">KVM on Proxmox</text>
+    <circle cx="320" cy="18" r="4" fill="#9ece6a"/>
+    <g class="mono chip cv">
+      <g transform="translate(24 84)"><rect width="135" height="26" rx="13"/><text x="67.5" y="17.5">UniFi OS Server</text></g>
+      <g transform="translate(24 122)"><rect width="54" height="26" rx="13"/><text x="27" y="17.5">Plex</text></g>
+      <g transform="translate(24 160)"><rect width="76" height="26" rx="13"/><text x="38" y="17.5">Windows</text></g>
+    </g>
+    <g class="mono spec">
+      <text x="176" y="101">network controller</text>
+      <text x="176" y="139">media server</text>
+      <text x="176" y="177">management</text>
+    </g>
+  </g>
+
+  <!-- LXCs -->
+  <g transform="translate(400 720)">
+    <rect width="760" height="210" rx="14" class="card"/>
+    <rect x="0" y="18" width="3" height="36" rx="1.5" fill="#7dcfff"/>
+    <circle cx="38" cy="36" r="20" fill="#7dcfff" fill-opacity=".1" stroke="#7dcfff" stroke-opacity=".45"/>
+    <g class="ico" stroke="#7dcfff"><path d="M38 25L48 30.5V41.5L38 47L28 41.5V30.5ZM28 30.5L38 36L48 30.5M38 36V47"/></g>
+    <text x="72" y="32" class="sans ttl">containers</text>
+    <text x="72" y="53" class="mono sub">16 LXCs on Proxmox</text>
+    <circle cx="740" cy="18" r="4" fill="#9ece6a"/>
+    <g class="mono lbl">
+      <text x="24" y="92.5">automation</text>
+      <text x="24" y="124.5">media</text>
+      <text x="24" y="156.5">monitoring</text>
+      <text x="24" y="188.5">network · dev</text>
+    </g>
+    <g class="mono chip ca">
+      <g transform="translate(140 76)"><rect width="128" height="24" rx="12"/><text x="64" y="16.5">home assistant</text></g>
+      <g transform="translate(276 76)"><rect width="83" height="24" rx="12"/><text x="41.5" y="16.5">node-red</text></g>
+      <g transform="translate(367 76)"><rect width="105" height="24" rx="12"/><text x="52.5" y="16.5">zigbee2mqtt</text></g>
+      <g transform="translate(480 76)"><rect width="91" height="24" rx="12"/><text x="45.5" y="16.5">mosquitto</text></g>
+      <g transform="translate(579 76)"><rect width="76" height="24" rx="12"/><text x="38" y="16.5">esphome</text></g>
+    </g>
+    <g class="mono chip cm">
+      <g transform="translate(140 108)"><rect width="83" height="24" rx="12"/><text x="41.5" y="16.5">jellyfin</text></g>
+      <g transform="translate(231 108)"><rect width="105" height="24" rx="12"/><text x="52.5" y="16.5">qbittorrent</text></g>
+      <g transform="translate(344 108)"><rect width="68" height="24" rx="12"/><text x="34" y="16.5">radarr</text></g>
+      <g transform="translate(420 108)"><rect width="83" height="24" rx="12"/><text x="41.5" y="16.5">prowlarr</text></g>
+      <g transform="translate(511 108)"><rect width="68" height="24" rx="12"/><text x="34" y="16.5">byparr</text></g>
+    </g>
+    <g class="mono chip co">
+      <g transform="translate(140 140)"><rect width="98" height="24" rx="12"/><text x="49" y="16.5">prometheus</text></g>
+      <g transform="translate(246 140)"><rect width="76" height="24" rx="12"/><text x="38" y="16.5">grafana</text></g>
+      <g transform="translate(330 140)"><rect width="105" height="24" rx="12"/><text x="52.5" y="16.5">uptime kuma</text></g>
+      <g transform="translate(443 140)"><rect width="113" height="24" rx="12"/><text x="56.5" y="16.5">pve-exporter</text></g>
+    </g>
+    <g class="mono chip cn">
+      <g transform="translate(140 172)"><rect width="150" height="24" rx="12"/><text x="75" y="16.5">adguard · primary</text></g>
+      <g transform="translate(298 172)"><rect width="61" height="24" rx="12"/><text x="30.5" y="16.5">gitea</text></g>
+    </g>
+  </g>
+
+  <text x="1160" y="964" class="mono lbl" font-size="12" text-anchor="end">simplified · not to scale · always a work in progress</text>
 </svg>
