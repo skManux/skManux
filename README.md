@@ -19,6 +19,7 @@
         work: developer @ Orizon Controls · home & building automation
    community: developer @ EraRoleplay · FiveM roleplay server
    interests: networking · cybersecurity · self-hosting · home automation
+    projects: mostly in private repos · ask if you're curious
 ```
 
 ## `ether2` &nbsp;the lab
@@ -48,6 +49,7 @@
   <img height="170" src="https://streak-stats.demolab.com?user=skManux&hide_border=true&border_radius=14&background=1A1B27&ring=7AA2F7&fire=E0AF68&currStreakLabel=7AA2F7&sideLabels=7DCFFF&dates=565F89&stroke=2A2E42&sideNums=C0CAF5&currStreakNum=C0CAF5" alt="GitHub streak">
   <img height="170" src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=skManux&theme=tokyonight" alt="Top languages by commit">
 </p>
+<p align="center"><sub>Most of what I build lives in private repos, so this is just the public tip of it.</sub></p>
 
 <br>
 
